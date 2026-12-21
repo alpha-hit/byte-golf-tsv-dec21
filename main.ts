@@ -1,2 +1,2 @@
-f=require("fs"),n="\n",p=f.globSync("/input/*")[0],k=x=>x.split("\t")[1].replace(/\d+/g,m=>m.padStart(99,0)),a=`${f.readFileSync(p)}`.split(n)
-a.pop(),a.sort((x,y)=>(k(x)>k(y))-(k(x)<k(y))),f.writeFileSync(`/output/${p.slice(7,-2)}out`,a.join(n)+n)
+f=require("fs"),p=f.globSync`/input/*`[0],k=x=>x.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0)),a=(f.readFileSync(p)+"").split`\n`
+a.pop(),a.sort((x,y)=>(k(x)>k(y))-(k(x)<k(y))),f.writeFileSync("/output"+p.slice(6,-2)+"out",a.join`\n`+"\n")
